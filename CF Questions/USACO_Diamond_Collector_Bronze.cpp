@@ -1,34 +1,42 @@
-#include <algorithm>
-#include <cstdio>
 #include <iostream>
 #include <vector>
+#include <algorithm>
+#include <cstdio>
+
+using namespace std;
 
 int main() {
-    std::ios::sync_with_stdio(false);
-    std::cin.tie(nullptr);
+    // Redirect standard input and output to the required USACO files
+    freopen("diamond.in", "r", stdin);
+    freopen("diamond.out", "w", stdout);
 
-    std::freopen("diamond.in", "r", stdin);
-    std::freopen("diamond.out", "w", stdout);
+    int n, k;
+    cin >> n >> k;
 
-    int n {}, k {};
-    std::cin >> n >> k;
-
-    std::vector<int> a(n);
+    vector<int> diamonds(n);
     for (int i = 0; i < n; i++) {
-        std::cin >> a[i];
+        cin >> diamonds[i];
     }
 
-    int ans = 0;
+    // Sort the diamond sizes in ascending order
+    sort(diamonds.begin(), diamonds.end());
 
-    for (int i = 0; i < n; i++) {
-        int count = 0;
-        for (int j = 0; j < n; j++) {
-            if (a[j] >= a[i] && a[j] <= a[i] + k) {
-                count++;
-            }
+    int max_diamonds = 0;
+    int right = 0;
+
+    for (int left = 0; left < n; left++) {
+        if (right < left) {
+            right = left;
         }
-        ans = std::max(ans, count);
+
+        while (right < n && diamonds[right] - diamonds[left] <= k) {
+            right++;
+        }
+
+        max_diamonds = max(max_diamonds, right - left);
     }
 
-    std::cout << ans << '\n';
+    cout << max_diamonds << "\n";
+
+    return 0;
 }
