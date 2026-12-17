@@ -1,4 +1,18 @@
+# Build output
 *.exe
+*.o
+*.obj
+*.out
+a.out
+
+# g++ -o leaves the compiled binary with no extension (791A.Bear, 2188_B_Seats),
+# so inside CF Questions only sources and notes are tracked. To keep another
+# file type there, add a "!CF Questions/*.ext" line below.
+CF Questions/*
+!CF Questions/*/
+!CF Questions/*.cpp
+!CF Questions/*.md
+
 Home Work/
 Practice/
 .vscode/
